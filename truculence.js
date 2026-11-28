@@ -286,8 +286,7 @@ function addToCart(item) {
       let entryAmt = document.getElementById(`${item.id}amt`);
       let entry = document.getElementById(item.id);
       entryAmt.remove();
-      entry.insertAdjacentHTML("beforeend", `<p id= ${item.id}amt>x${item.qty}</p>`
-      )
+      entry.insertAdjacentHTML("beforeend", `<p id= ${item.id}amt>x${item.qty}</p>`)
     } else {
       cart[item.id] = item;
       cart[item.id].qty = 1;
@@ -295,22 +294,51 @@ function addToCart(item) {
       cartTotal += cart[item.id].price;
       entries.insertAdjacentHTML(
         "beforeend",
-        `<div id = ${item.id} class = "entry">
+        `<button id = ${item.id} class = "entry">
           <h2>${item.name}</h2>
           <p id = ${item.id}amt >x${item.qty}</p>
-        </div>`
+        </button>`
       );
     }
   } else {
     console.log("item not in stock");
-    
-
   }
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
   totalPrice.remove();
   total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  const remove = document.querySelectorAll(".entry");
+  remove.forEach((button)=>
+    button.addEventListener("click", function(event) {
+      let entryID = event.target.closest(".entry").getAttribute("id");
+      // console.log(entryID);
+      removeFromCart(items.find((item) => item.id === entryID));
+    })
+  )
 };
+
+function removeFromCart(item){
+  const entries = document.getElementById("entries")
+  let entry = document.getElementById(item.id);
+  if (cart[item.id].qty > 1) {
+    cart[item.id].qty --;
+    cart[item.id].stock ++;
+    cartTotal -= cart[item.id].price;
+    let entryAmt = document.getElementById(`${item.id}amt`);
+    entryAmt.remove();
+    entry.insertAdjacentHTML("beforeend", `<p id= ${item.id}amt>x${item.qty}</p>`)
+  } else {
+    cart[item.id].qty --;
+    cart[item.id].stock ++;
+    cartTotal -= cart[item.id].price;
+    delete cart[item.id];
+    entry.remove();
+  }
+  let total = document.getElementById("total");
+  let totalPrice = document.getElementById("total-price");
+  totalPrice.remove();
+  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+} 
 
 function discount(code) {
   if (code === "iHeartAPCS") {

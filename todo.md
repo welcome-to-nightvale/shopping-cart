@@ -1,7 +1,5 @@
 
--fix margin resizing on nav bar
--FIX BUTTON COLOR ON MOBILE
--remove cart function
--fix cart formatting...
+-remove from cart function
 -some sort of resolution to purchasing ?? "yay thank you for buying"
 -add homepage
+-add item not in stock notification
