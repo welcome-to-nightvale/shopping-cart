@@ -269,7 +269,7 @@ function displayItems() {
     button.addEventListener("click", function(event) {
       let dataItem = event.target.closest(".card").getAttribute("data-item");
       let object = items.find((item) => item.id === dataItem);
-      console.log(object);
+      //console.log(object);
       addToCart(object);
     }),
   );
@@ -307,32 +307,46 @@ function addToCart(item) {
   let totalPrice = document.getElementById("total-price");
   totalPrice.remove();
   total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  
+  //const remove = document.querySelectorAll(".entry");
+  //remove.forEach((button)=>
+  //  button.addEventListener("click", function(event) {
+  //    let entryID = event.target.closest(".entry").getAttribute("id");
+  //    // console.log(entryID);
+  //    let object = items.find((item) => item.id === entryID)
+  //    console.log(object);
+  //    //removeFromCart(items.find((item) => item.id === entryID));
+  //  })
+  //)
+
   const remove = document.querySelectorAll(".entry");
-  remove.forEach((button)=>
+  remove.forEach((button) => 
     button.addEventListener("click", function(event) {
       let entryID = event.target.closest(".entry").getAttribute("id");
-      // console.log(entryID);
-      removeFromCart(items.find((item) => item.id === entryID));
-    })
-  )
+      let object = items.find((item) => item.id === entryID);
+      console.log(object);
+      removeFromCart(object);
+    }),
+  );
+
 };
 
 function removeFromCart(item){
-  const entries = document.getElementById("entries")
   let entry = document.getElementById(item.id);
-  if (cart[item.id].qty > 1) {
+  console.log(cart[item.id].qty);
+  if (cart[item.id].qty <=1) {
+    cart[item.id].qty --;
+    cart[item.id].stock ++;
+    cartTotal -= cart[item.id].price;
+    delete cart[item.id];
+    entry.remove();
+  } else{
     cart[item.id].qty --;
     cart[item.id].stock ++;
     cartTotal -= cart[item.id].price;
     let entryAmt = document.getElementById(`${item.id}amt`);
     entryAmt.remove();
     entry.insertAdjacentHTML("beforeend", `<p id= ${item.id}amt>x${item.qty}</p>`)
-  } else {
-    cart[item.id].qty --;
-    cart[item.id].stock ++;
-    cartTotal -= cart[item.id].price;
-    delete cart[item.id];
-    entry.remove();
   }
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
