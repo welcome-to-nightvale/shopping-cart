@@ -239,7 +239,10 @@ body {
     border-color: #634334;
     font-size: 12px;
     color: #35140f;
+}
 
+.form input::placeholder {
+    color: #63382A;
 }
 
 #checkout-btn {

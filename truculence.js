@@ -232,14 +232,16 @@ console.log(discount("iHeartAPCS", cartTotal)) */
   }
 }; */
 function filterBy(tag) {
-    displayItems();
+    // displayItems();
     let section = document.getElementById("cards");
     displayed = section.querySelectorAll("div");
     for (let card of displayed) {
       for (let item of items) {
         if (item.id === card.getAttribute("data-item")) {
           if (item.tags.find((t) => t === tag) === undefined) {
-            card.remove();
+            card.style.display = "none";
+          } else {
+            card.style.display = "flex";
           };
         };
       };
@@ -363,6 +365,7 @@ function discount(code) {
     cartTotal = (cartTotal * 0.70).toFixed(2);
   } else {
     console.log("invalid code");
+    let placehold = document.getElementByID 
   }
   console.log(cartTotal);
   let total = document.getElementById("total");
@@ -370,6 +373,20 @@ function discount(code) {
   totalPrice.remove();
   total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${cartTotal}</p>`);
 };
+
+function checkoutt() {
+  let discountCode = document.getElementById("discount-code").value;
+  discount(discountCode);
+  cartTotal = 0;
+  cart = {};
+  let total = document.getElementById("total");
+  let totalPrice = document.getElementById("total-price");
+  totalPrice.remove();
+  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  let entries = document.querySelectorAll(".entry");
+  entries.forEach((entry) => entry.remove());
+  // let entries = document.getElementById
+}
 
 const filter = document.getElementById("filter");
 filter.addEventListener("change", function() {
@@ -406,6 +423,7 @@ checkout.addEventListener("click", function() {
 const checkoutForReal = document.getElementById("checkout-btn");
 checkoutForReal.addEventListener("click", function() {
   console.log("clicked real checkout");
-  let discountCode = document.getElementById("discount-code").value;
-  discount(discountCode);
+  /* let discountCode = document.getElementById("discount-code").value;
+  discount(discountCode); */
+  checkoutt();
 })
