@@ -261,7 +261,7 @@ function displayItems() {
         <h2>${item.name}</h2>
         <image class = "card-image" src = "images/${item.id}.png" alt = "image of ${item.name}"></image>
         <p>${item.desc}</p>
-        <p>$${(item.price).toFixed(2)}</p>
+        <p class = price>$${(item.price).toFixed(2)}</p>
         <button class = "add" >add to cart</button>
       </div>`
     )
@@ -271,8 +271,9 @@ function displayItems() {
     button.addEventListener("click", function(event) {
       let dataItem = event.target.closest(".card").getAttribute("data-item");
       let object = items.find((item) => item.id === dataItem);
-      //console.log(object);
       addToCart(object);
+      let card = event.target.closest('.card');
+      console.log(card.querySelector(".price"));
     }),
   );
  /////// 
@@ -304,29 +305,20 @@ function addToCart(item) {
     }
   } else {
     console.log("item not in stock");
+    let card = document.querySelector(`[${item.id}]`);
+    console.log(card);
   }
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
   totalPrice.remove();
   total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
-  
-  //const remove = document.querySelectorAll(".entry");
-  //remove.forEach((button)=>
-  //  button.addEventListener("click", function(event) {
-  //    let entryID = event.target.closest(".entry").getAttribute("id");
-  //    // console.log(entryID);
-  //    let object = items.find((item) => item.id === entryID)
-  //    console.log(object);
-  //    //removeFromCart(items.find((item) => item.id === entryID));
-  //  })
-  //)
+
 
   const remove = document.querySelectorAll(".entry");
   remove.forEach((button) => 
     button.addEventListener("click", function(event) {
       let entryID = event.target.closest(".entry").getAttribute("id");
       let object = items.find((item) => item.id === entryID);
-      console.log(object);
       removeFromCart(object);
     }),
   );
@@ -335,7 +327,7 @@ function addToCart(item) {
 
 function removeFromCart(item){
   let entry = document.getElementById(item.id);
-  console.log(cart[item.id].qty);
+  //console.log(cart[item.id].qty);
   if (cart[item.id].qty <=1) {
     cart[item.id].qty --;
     cart[item.id].stock ++;
