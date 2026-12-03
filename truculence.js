@@ -272,8 +272,13 @@ function displayItems() {
       let dataItem = event.target.closest(".card").getAttribute("data-item");
       let object = items.find((item) => item.id === dataItem);
       addToCart(object);
-      let card = event.target.closest('.card');
-      console.log(card.querySelector(".price"));
+      if (object.stock <= 1) {
+        let card = event.target.closest('.card');
+        let price = card.querySelector(".price")
+        console.log(card.querySelector(".price"));
+        price.textContent = "out of stock";
+        price.style.color = `red`;
+      };
     }),
   );
  /////// 
@@ -305,8 +310,8 @@ function addToCart(item) {
     }
   } else {
     console.log("item not in stock");
-    let card = document.querySelector(`[${item.id}]`);
-    console.log(card);
+    //let card = document.querySelector(`[${item.id}]`);
+    //console.log(card);
   }
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
@@ -320,6 +325,12 @@ function addToCart(item) {
       let entryID = event.target.closest(".entry").getAttribute("id");
       let object = items.find((item) => item.id === entryID);
       removeFromCart(object);
+///////////////////////////
+      let card = event.target.closest('.card');
+      let price = card.querySelector(".price")
+      console.log(card.querySelector(".price"));
+      price.textContent = `$${object.price}`;
+      price.style.color = `black`;
     }),
   );
 
@@ -357,18 +368,16 @@ function discount(code) {
     cartTotal = (cartTotal * 0.70).toFixed(2);
   } else {
     console.log("invalid code");
-    let placehold = document.getElementByID 
+    let placehold = document.getElementByID; 
   }
   console.log(cartTotal);
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
   totalPrice.remove();
-  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${cartTotal}</p>`);
+  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
 };
 
 function checkoutt() {
-  let discountCode = document.getElementById("discount-code").value;
-  discount(discountCode);
   cartTotal = 0;
   cart = {};
   let total = document.getElementById("total");
@@ -412,10 +421,16 @@ checkout.addEventListener("click", function() {
   }
 });
 
+document.querySelector("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  let userInput = document.querySelector("#discount-code");
+  console.log(userInput.value);
+  discount(userInput);
+  userInput.value = "";
+});
+
 const checkoutForReal = document.getElementById("checkout-btn");
 checkoutForReal.addEventListener("click", function() {
   console.log("clicked real checkout");
-  /* let discountCode = document.getElementById("discount-code").value;
-  discount(discountCode); */
   checkoutt();
 })
