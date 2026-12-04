@@ -315,8 +315,8 @@ function addToCart(item) {
   }
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
-  totalPrice.remove();
-  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  totalPrice.textContent = `$${(cartTotal).toFixed(2)}`;
+  //total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
 
 
   const remove = document.querySelectorAll(".entry");
@@ -356,7 +356,7 @@ function removeFromCart(item){
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
   totalPrice.remove();
-  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${cartTotal}</p>`);
 } 
 
 function discount(code) {
@@ -373,17 +373,17 @@ function discount(code) {
   console.log(cartTotal);
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
-  totalPrice.remove();
-  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  totalPrice.textContent = `$${(cartTotal)}`;
+  //total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
 };
 
 function checkoutt() {
-  cartTotal = 0;
+  cartTotal = (0).toFixed(2);
   cart = {};
   let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
   totalPrice.remove();
-  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${cartTotal}</p>`);
   let entries = document.querySelectorAll(".entry");
   entries.forEach((entry) => entry.remove());
   // let entries = document.getElementById
@@ -425,7 +425,7 @@ document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   let userInput = document.querySelector("#discount-code");
   console.log(userInput.value);
-  discount(userInput);
+  discount(userInput.value);
   userInput.value = "";
 });
 
