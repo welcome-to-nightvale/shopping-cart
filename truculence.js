@@ -143,6 +143,7 @@ const items = [
 
 let cart = {};
 let cartTotal = 0;
+let redeemed = false;
 
 //JS- ONLY VERSIONS
 /* function filterBy(tag) {
@@ -272,10 +273,10 @@ function displayItems() {
       let dataItem = event.target.closest(".card").getAttribute("data-item");
       let object = items.find((item) => item.id === dataItem);
       addToCart(object);
-      if (object.stock <= 1) {
+      if (object.stock === 0) {
         let card = event.target.closest('.card');
         let price = card.querySelector(".price")
-        console.log(card.querySelector(".price"));
+        //console.log(card.querySelector(".price"));
         price.textContent = "out of stock";
         price.style.color = `red`;
       };
@@ -307,45 +308,39 @@ function addToCart(item) {
           <p id = ${item.id}amt >x${item.qty}</p>
         </button>`
       );
+      const remove = document.querySelector(".entry");
+      remove.addEventListener("click", function(event) {
+        let entryID = event.target.closest(".entry").getAttribute("id");
+        let object = items.find((item) => item.id === entryID);
+        removeFromCart(object);
+        let card = document.querySelectorAll(`[data-item='${object.id}']`);
+        card[0].querySelector(".price").textContent = `${object.price}`;
+        let cardPrice = card[0].querySelector(".price");
+        cardPrice.textContent = `$${(object.price).toFixed(2)}`;
+        cardPrice.style.color = "black";
+      });
     }
   } else {
     console.log("item not in stock");
     //let card = document.querySelector(`[${item.id}]`);
     //console.log(card);
   }
-  let total = document.getElementById("total");
+  //let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
   totalPrice.textContent = `$${(cartTotal).toFixed(2)}`;
   //total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
-
-
-  const remove = document.querySelectorAll(".entry");
-  remove.forEach((button) => 
-    button.addEventListener("click", function(event) {
-      let entryID = event.target.closest(".entry").getAttribute("id");
-      let object = items.find((item) => item.id === entryID);
-      removeFromCart(object);
-///////////////////////////
-      let card = event.target.closest('.card');
-      let price = card.querySelector(".price")
-      console.log(card.querySelector(".price"));
-      price.textContent = `$${object.price}`;
-      price.style.color = `black`;
-    }),
-  );
-
 };
 
 function removeFromCart(item){
   let entry = document.getElementById(item.id);
   //console.log(cart[item.id].qty);
-  if (cart[item.id].qty <=1) {
+  if (cart[item.id].qty === 1) {
     cart[item.id].qty --;
     cart[item.id].stock ++;
     cartTotal -= cart[item.id].price;
     delete cart[item.id];
     entry.remove();
-  } else{
+  } else {
     cart[item.id].qty --;
     cart[item.id].stock ++;
     cartTotal -= cart[item.id].price;
@@ -353,27 +348,45 @@ function removeFromCart(item){
     entryAmt.remove();
     entry.insertAdjacentHTML("beforeend", `<p id= ${item.id}amt>x${item.qty}</p>`)
   }
-  let total = document.getElementById("total");
+  //let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
-  totalPrice.remove();
-  total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${cartTotal}</p>`);
+  totalPrice.textContent = `$${(cartTotal).toFixed(2)}`;
+  //total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
+  
+  /* let card = document.querySelectorAll(`[data-item='${object.id}']`);
+  card[0].querySelector(".price").textContent = `${object.price}`;
+  let cardPrice = card[0].querySelector(".price");
+  cardPrice.textContent = `$${(object.price).toFixed(2)}`;
+  cardPrice.style.color = "black"; */
 } 
 
 function discount(code) {
-  if (code === "iHeartAPCS") {
-    cartTotal = (cartTotal * 0.50).toFixed(2);
-  } else if (code === "discountCode") {
-    cartTotal = (cartTotal * 0.80).toFixed(2);
-  } else if (code === "darknessAndDespair") {
-    cartTotal = (cartTotal * 0.70).toFixed(2);
+  let placehold = document.querySelector("#discount-code"); 
+  console.log(placehold.placeholder);
+  if (!redeemed) {
+    if (code === "iHeartAPCS") {
+      cartTotal = (cartTotal * 0.50);
+      placehold.placeholder = "Code applied!";
+      redeemed = true;
+    } else if (code === "discountCode") {
+      cartTotal = (cartTotal * 0.80);
+      placehold.placeholder = "Code applied!";
+      redeemed = true;
+    } else if (code === "darknessAndDespair") {
+      cartTotal = (cartTotal * 0.70);
+      placehold.placeholder = "Code applied!";
+      redeemed = true;
+    } else {
+      console.log("invalid code");
+      placehold.placeholder = "Invalid code";
+    }
   } else {
-    console.log("invalid code");
-    let placehold = document.getElementByID; 
+    placehold.placeholder = "Code already applied";
   }
   console.log(cartTotal);
-  let total = document.getElementById("total");
+  //let total = document.getElementById("total");
   let totalPrice = document.getElementById("total-price");
-  totalPrice.textContent = `$${(cartTotal)}`;
+  totalPrice.textContent = `$${(cartTotal).toFixed(2)}`;
   //total.insertAdjacentHTML("beforeend", `<p id = "total-price">$${(cartTotal).toFixed(2)}</p>`);
 };
 
@@ -425,7 +438,7 @@ document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   let userInput = document.querySelector("#discount-code");
   console.log(userInput.value);
-  discount(userInput.value);
+  discount(userInput.value, redeemed);
   userInput.value = "";
 });
 
@@ -433,4 +446,5 @@ const checkoutForReal = document.getElementById("checkout-btn");
 checkoutForReal.addEventListener("click", function() {
   console.log("clicked real checkout");
   checkoutt();
-})
+  window.location.replace("index.html");
+});

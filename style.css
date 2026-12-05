@@ -61,6 +61,32 @@ body {
     flex-direction:column;
 }
 
+.intro {
+    background-image: 
+        linear-gradient(#cac1be6e),
+        url("images/house.jpeg");
+    background-size:cover;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.about {
+    background-color: white;
+    width: 20rem;
+    height: fit-content;
+    margin-right: max(7vw, 2.5rem);
+    margin-top: max(7vh, 3rem);
+    padding: 1.5rem;
+    border-radius: 0.2rem;
+}
+
+.about-text {
+    font-size: 15px;
+    color: #63382A;
+}
+
 .top {
     position: fixed;
 }
